@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block page_title %}Courses & Certifications{% endblock %}
+{% block content %}
+<div style="margin-bottom: 24px;">
+    <h2 style="margin-bottom: 8px;">Recommended Learning</h2>
+    <p style="color: var(--text-muted);">Courses personalized for your {{ user.domain }} journey.</p>
+</div>
+
+{% if not result %}
+<div class="card" style="text-align: center; padding: 48px;">
+    <p>Take the assessment first to unlock personalized course recommendations.</p>
+    <a href="/assessment" class="btn">Take Assessment</a>
+</div>
+{% else %}
+    {% set ai = none %}
+    {% if result.ai_recommendations %}
+        {% set ai = result.ai_recommendations | fromjson %}
+    {% endif %}
+
+    {% if ai and ai.courses %}
+    <div class="grid-3" style="margin-bottom: 32px;">
+        {% for course in ai.courses %}
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                    <span class="badge {% if course.cost|lower == 'free' %}success{% else %}primary{% endif %}">{{ course.cost }}</span>
+                    {% if course.certificate %}<span class="badge warning" style="font-size: 10px;">Certificate</span>{% endif %}
+                </div>
+                <h3 style="margin: 0 0 8px 0; font-size: 16px;">{{ course.title }}</h3>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">{{ course.platform }} • {{ course.level }}</p>
+                <p style="color: var(--text-secondary); font-size: 14px; font-weight: 500;">Focus: {{ course.skill }}</p>
+            </div>
+            <a href="{{ course.url if course.url else '#' }}" target="_blank" class="btn btn-outline" style="width: 100%; margin-top: 16px;">View Course</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    {% if ai and ai.certifications %}
+    <h3 style="margin-top: 32px; margin-bottom: 16px;">Strategic Certifications</h3>
+    <div class="grid-3">
+        {% for cert in ai.certifications %}
+        <div class="card" style="border-top: 4px solid var(--warning);">
+            <h4 style="margin: 0 0 8px 0; font-size: 16px;">{{ cert.title }}</h4>
+            <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 0;">{{ cert.provider }} • {{ cert.level }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+{% endif %}
+{% endblock %}

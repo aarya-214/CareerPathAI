@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Data Structures and Algorithms Specialization",
+    "platform": "Coursera",
+    "category": "Programming",
+    "skill": "DSA",
+    "level": "Intermediate",
+    "type": "Course",
+    "pricing": "FREE AUDIT",
+    "url": "https://www.coursera.org/specializations/data-structures-algorithms"
+  },
+  {
+    "title": "Python for Everybody Specialization",
+    "platform": "Coursera",
+    "category": "Programming",
+    "skill": "Python",
+    "level": "Beginner",
+    "type": "Course",
+    "pricing": "FREE AUDIT",
+    "url": "https://www.coursera.org/specializations/python"
+  },
+  {
+    "title": "CS50's Introduction to Computer Science",
+    "platform": "edX",
+    "category": "Programming",
+    "skill": "Computer Science Basics",
+    "level": "Beginner",
+    "type": "Course",
+    "pricing": "FREE",
+    "url": "https://www.edx.org/course/introduction-computer-science-harvardx-cs50x"
+  },
+  {
+    "title": "AWS Certified Cloud Practitioner",
+    "platform": "AWS Skill Builder",
+    "category": "Cloud Computing",
+    "skill": "Cloud Basics",
+    "level": "Beginner",
+    "type": "Certification",
+    "pricing": "PAID EXAM",
+    "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+  },
+  {
+    "title": "Google Cybersecurity Professional Certificate",
+    "platform": "Coursera",
+    "category": "Cybersecurity",
+    "skill": "Security Fundamentals",
+    "level": "Beginner",
+    "type": "Certification",
+    "pricing": "FREE AUDIT",
+    "url": "https://www.coursera.org/professional-certificates/google-cybersecurity"
+  },
+  {
+    "title": "Meta Front-End Developer Professional Certificate",
+    "platform": "Coursera",
+    "category": "Web Development",
+    "skill": "Frontend Development",
+    "level": "Beginner",
+    "type": "Certification",
+    "pricing": "FREE AUDIT",
+    "url": "https://www.coursera.org/professional-certificates/meta-front-end-developer"
+  },
+  {
+    "title": "Machine Learning Specialization by Andrew Ng",
+    "platform": "Coursera",
+    "category": "Data Science & AI",
+    "skill": "Machine Learning",
+    "level": "Intermediate",
+    "type": "Course",
+    "pricing": "FREE AUDIT",
+    "url": "https://www.coursera.org/specializations/machine-learning-introduction"
+  }
+]

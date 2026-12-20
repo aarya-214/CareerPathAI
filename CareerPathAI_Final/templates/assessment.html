@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block page_title %}Career Assessment{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+    /* Override for integration */
+    body {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .assessment-body {
+        background: transparent;
+    }
+
+    .assessment-container {
+        max-width: 800px;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="assessment-container">
+    <div class="assessment-header">
+        <span>CAREER ASSESSMENT</span>
+        <h1>Tell Us About Your Profile</h1>
+        <p>Complete all four steps to receive your personalized career report.</p>
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-text">
+            <span id="stepText">Step 1 of 4</span>
+            <span id="progressPercent">25%</span>
+        </div>
+        <div class="form-progress">
+            <div id="progressFill" style="width: 25%"></div>
+        </div>
+    </div>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data" id="careerForm">
+        <!-- STEP 1 -->
+        <div class="form-step active">
+            <h2>Personal Information</h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Preferred Domain</label>
+                    <select name="preferred_domain" required>
+                        <option value="Web Development" {% if user.domain=='Web Development' %}selected{% endif %}>Web
+                            Development</option>
+                        <option value="Software Development" {% if user.domain=='Software Development' %}selected{%
+                            endif %}>Software Development</option>
+                        <option value="Data Analytics" {% if user.domain=='Data Analytics' %}selected{% endif %}>Data
+                            Analytics</option>
+                        <option value="Machine Learning" {% if user.domain=='Machine Learning' %}selected{% endif %}>
+                            Machine Learning</option>
+                        <option value="Cybersecurity" {% if user.domain=='Cybersecurity' %}selected{% endif %}>
+                            Cybersecurity</option>
+                        <option value="Cloud Computing" {% if user.domain=='Cloud Computing' %}selected{% endif %}>Cloud
+                            Computing</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>CGPA</label>
+                    <input type="number" name="cgpa" min="0" max="10" step="0.01" required placeholder="Example: 8.5">
+                </div>
+
+                <div class="input-group">
+                    <label>Upload CGPA Marksheet (Optional)</label>
+                    <input type="file" name="marksheet" accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+
+                <div class="input-group">
+                    <label>Number of Certifications</label>
+                    <input type="number" name="certifications" min="0" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-step">
+            <h2>Technical Skills</h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Programming Skill (0–100)</label>
+                    <input type="number" name="programming_skill" min="0" max="100" required>
+                </div>
+                <div class="input-group">
+                    <label>DSA Score (0–100)</label>
+                    <input type="number" name="dsa_score" min="0" max="100" required>
+                </div>
+                <div class="input-group">
+                    <label>Technical Skill (0–100)</label>
+                    <input type="number" name="technical_skill" min="0" max="100" required>
+                </div>
+                <div class="input-group">
+                    <label>Coding Hours Per Week</label>
+                    <input type="number" name="coding_hours" min="0" max="100" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-step">
+            <h2>Professional Skills</h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Aptitude Score (0–100)</label>
+                    <input type="number" name="aptitude_score" min="0" max="100" required>
+                </div>
+                <div class="input-group">
+                    <label>Communication Score (0–100)</label>
+                    <input type="number" name="communication_score" min="0" max="100" required>
+                </div>
+                <div class="input-group">
+                    <label>Number of Projects (0-10)</label>
+                    <input type="number" name="projects" min="0" max="10" required>
+                </div>
+                <div class="input-group">
+                    <label>Upload Resume (Optional)</label>
+                    <input type="file" name="resume" accept=".pdf,.doc,.docx">
+                </div>
+                <div class="input-group">
+                    <label>Internship Experience</label>
+                    <select id="internshipExperience" name="internship_experience" required
+                        onchange="toggleCertificate()">
+                        <option value="">Select</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div class="input-group" id="certificateBox" style="display:none;">
+                    <label>Upload Internship Certificate (Optional)</label>
+                    <input type="file" id="internship_certificate" name="internship_certificate"
+                        accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="form-step">
+            <div class="review-box">
+                <div class="review-icon">✓</div>
+                <h2>Ready for Analysis?</h2>
+                <p>Your profile will be analyzed using the trained machine-learning model.</p>
+                <ul>
+                    <li>Academic performance</li>
+                    <li>Technical skills</li>
+                    <li>Practical experience</li>
+                    <li>Career readiness</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="form-navigation">
+            <button type="button" id="previousButton" class="previous-button">← Previous</button>
+            <button type="button" id="nextButton" class="next-button">Continue →</button>
+            <button type="submit" id="submitButton" class="next-button">Analyze My Career →</button>
+        </div>
+    </form>
+</div>
+
+<div id="loadingScreen" class="loading-screen">
+    <div class="loader"></div>
+    <h2>Analyzing Your Profile</h2>
+    <p>Evaluating skills and generating your personalized AI career roadmap...</p>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+    function toggleCertificate() {
+        let internship = document.getElementById("internshipExperience").value;
+        let box = document.getElementById("certificateBox");
+        let certificate = document.getElementById("internship_certificate");
+        if (internship == "1") {
+            box.style.display = "block";
+        } else {
+            box.style.display = "none";
+            certificate.value = "";
+        }
+    }
+</script>
+{% endblock %}

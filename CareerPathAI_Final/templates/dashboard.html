@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div style="margin-bottom: 24px;">
+    <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 8px;">Welcome back, {{ user.name.split(' ')[0] }} 👋
+    </h1>
+    <p style="color: var(--text-muted); font-size: 16px; margin: 0;">Here is a snapshot of your current career readiness
+        profile.</p>
+</div>
+
+{% if not result %}
+<div class="card"
+    style="text-align: center; padding: 48px 24px; border: 2px dashed var(--border); background: var(--surface-soft);">
+    <div style="font-size: 48px; margin-bottom: 16px;">📊</div>
+    <h3 style="margin-top: 0; font-size: 20px;">No Assessment Found</h3>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">You haven't taken the career readiness assessment yet.</p>
+    <a href="/assessment" class="btn">Take Your First Assessment</a>
+</div>
+{% else %}
+<div class="grid-3" style="margin-bottom: 24px;">
+    <div class="card"
+        style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+        <h4 style="margin: 0; color: var(--text-muted); font-size: 14px; text-transform: uppercase;">Your Career
+            Readiness</h4>
+        <div style="font-size: 48px; font-weight: 800; color: var(--primary); margin: 8px 0;">{{ result.readiness_score
+            }}%</div>
+    </div>
+
+    <div class="card">
+        <h4 style="margin: 0 0 16px 0; color: var(--text-muted); font-size: 14px; text-transform: uppercase;">Official
+            ML Analysis</h4>
+        <div style="margin-bottom: 12px;">
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">ML Prediction</div>
+            <div style="font-weight: 600; font-size: 16px;">{{ result.ml_prediction }}</div>
+        </div>
+        <div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">ML Confidence</div>
+            <div style="font-weight: 600; font-size: 16px; color: var(--success);">{{ result.ml_confidence }}%</div>
+        </div>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;">
+        <h4 style="margin: 0 0 16px 0; color: rgba(255,255,255,0.8); font-size: 14px; text-transform: uppercase;">Career
+            Domain</h4>
+        <div style="font-size: 24px; font-weight: 700; margin-bottom: 16px;">{{ user.domain }}</div>
+        <a href="/ai-coach"
+            style="color: white; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center;">Talk to
+            AI Coach <span style="margin-left: 4px;">→</span></a>
+    </div>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 class="card-title" style="margin: 0;">Your Skill Snapshot</h3>
+        <a href="/result/{{ result.id }}" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">View Full
+            Report</a>
+    </div>
+
+    <div class="grid-2">
+        {% set assessment = result.assessment %}
+        <div>
+            <div
+                style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; font-weight: 500;">
+                <span>Programming</span><span>{{ assessment.programming_skill }}%</span>
+            </div>
+            <div class="progress-bar-bg" style="margin-bottom: 16px;">
+                <div class="progress-bar-fill" style="width: {{ assessment.programming_skill }}%;"></div>
+            </div>
+
+            <div
+                style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; font-weight: 500;">
+                <span>DSA</span><span>{{ assessment.dsa_score }}%</span>
+            </div>
+            <div class="progress-bar-bg" style="margin-bottom: 16px;">
+                <div class="progress-bar-fill"
+                    style="width: {{ assessment.dsa_score }}%; background: {% if assessment.dsa_score < 60 %}var(--warning){% else %}var(--primary){% endif %};">
+                </div>
+            </div>
+
+            <div
+                style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; font-weight: 500;">
+                <span>Technical</span><span>{{ assessment.technical_skill }}%</span>
+            </div>
+            <div class="progress-bar-bg" style="margin-bottom: 16px;">
+                <div class="progress-bar-fill" style="width: {{ assessment.technical_skill }}%;"></div>
+            </div>
+        </div>
+
+        <div>
+            <div
+                style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; font-weight: 500;">
+                <span>Aptitude</span><span>{{ assessment.aptitude_score }}%</span>
+            </div>
+            <div class="progress-bar-bg" style="margin-bottom: 16px;">
+                <div class="progress-bar-fill" style="width: {{ assessment.aptitude_score }}%;"></div>
+            </div>
+
+            <div
+                style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; font-weight: 500;">
+                <span>Communication</span><span>{{ assessment.communication_score }}%</span>
+            </div>
+            <div class="progress-bar-bg" style="margin-bottom: 16px;">
+                <div class="progress-bar-fill" style="width: {{ assessment.communication_score }}%;"></div>
+            </div>
+
+            <div
+                style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; font-weight: 500;">
+                <span>Projects</span><span>{{ assessment.projects * 20 }}%</span>
+            </div>
+            <div class="progress-bar-bg" style="margin-bottom: 16px;">
+                <div class="progress-bar-fill"
+                    style="width: {{ assessment.projects * 20 }}%; background: {% if assessment.projects < 3 %}var(--warning){% else %}var(--primary){% endif %};">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

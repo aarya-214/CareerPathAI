@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+    /* Prevent base.html styles from breaking index.html layout */
+    body { display: block; }
+    .public-wrap { font-family: 'Inter', sans-serif; }
+</style>
+{% endblock %}
+{% block public_content %}
+<div class="public-wrap">
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+    <div class="logo">Career<span>Path</span> AI</div>
+    <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="/algorithms">How It Works</a>
+        <a href="/login" class="nav-button">Sign In</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">✦ ML + AI CAREER GUIDANCE</div>
+        <h1>Discover Your <span>Career Readiness</span> Before You Apply.</h1>
+        <p>Analyze your academic performance, technical skills, and career profile using Machine Learning. Receive personalized guidance and actionable roadmaps from our Generative AI Career Coach.</p>
+        <div class="hero-buttons">
+            <a href="/signup" class="primary-button">Get Started →</a>
+            <a href="/algorithms" class="secondary-button">How It Works</a>
+            <a href="#features" class="secondary-button">Explore Features</a>
+        </div>
+        <div class="hero-stats">
+            <div><strong>3 Levels</strong><span>Readiness Analysis</span></div>
+            <div><strong>ML-Based</strong><span>Smart Prediction</span></div>
+            <div><strong>AI-Driven</strong><span>Personalized Guidance</span></div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="career-circle">
+            <div><span>✦</span>Career Ready</div>
+        </div>
+        <div class="floating-card card-one">
+            <span>Career Readiness</span><h2>82%</h2>
+            <div class="mini-bar"><div></div></div>
+        </div>
+        <div class="floating-card card-two">✓ Profile Analyzed</div>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features" id="features">
+    <div class="section-title">
+        <span>HOW IT WORKS</span>
+        <h2>A Clear Path Towards Your Career</h2>
+        <p>Our system analyzes your current profile, predicts your placement readiness, and provides personalized recommendations powered by Gemini AI.</p>
+    </div>
+    <div class="feature-grid">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-number">01</div>
+            <h3>Enter Your Profile</h3>
+            <p>Enter your CGPA, programming skills, DSA score, coding practice, projects, and internship details.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-number">02</div>
+            <h3>ML Readiness Prediction</h3>
+            <p>The Machine Learning model predicts whether you are Fully Prepared, Partially Prepared, or need improvement.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-number">03</div>
+            <h3>AI Career Coach</h3>
+            <p>Gemini AI generates suitable placement guidance, internships, career roles, courses, and a personalized 90-day roadmap.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+    <div data-aos="zoom-in" data-aos-duration="800">
+        <span>ABOUT THE PROJECT</span>
+        <h2>Your Career Journey, Guided by Data & AI.</h2>
+        <p>The CareerPath AI System uses Machine Learning to analyze a student's profile and predict career readiness. Based on this measurement, Generative AI provides an intelligent, personalized career strategy.</p>
+        <a href="/signup" class="primary-button">Create Account →</a>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">Career<span>Path</span> AI</div>
+    <span>Smart Career Readiness and Recommendation System Using Machine Learning + Gemini</span>
+</footer>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        once: true,
+        offset: 50,
+        duration: 800,
+        easing: 'ease-in-out-cubic',
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPath AI</title>
+    <!-- We keep the old styles for public pages if needed, but inject our new modern CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- UI Plugins -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <style>
+        :root {
+            --primary: #683fc7;
+            --primary-dark: #4135bb;
+            --primary-light: #a5b4fc;
+
+            --background: #05060f;
+            --surface: #0d0f1c;
+            --surface-soft: #131626;
+
+            --text-primary: #f4f5fb;
+            --text-secondary: #9498b3;
+            --text-muted: #5b5f78;
+
+            --border: rgba(255, 255, 255, 0.08);
+
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #ef4444;
+
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+            --sidebar-bg: #030409;
+            --sidebar-text: #9498b3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Auth / Sidebar Layout */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar .logo {
+            padding: 24px;
+            font-size: 24px;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar .logo span {
+            color: var(--primary-light);
+        }
+
+        .nav-section {
+            margin-top: 24px;
+        }
+
+        .nav-section-title {
+            padding: 0 24px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--sidebar-text);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .sidebar a {
+            padding: 10px 24px;
+            color: #E8E9F3;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--primary);
+            color: white;
+            border-left: 4px solid white;
+            padding-left: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .topbar {
+            background: var(--surface);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .content {
+            padding: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* UI Components */
+        .card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            margin-top: 0;
+            color: var(--text-primary);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge.success {
+            background: rgba(34, 160, 107, 0.1);
+            color: var(--success);
+        }
+
+        .badge.warning {
+            background: rgba(230, 167, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .badge.danger {
+            background: rgba(214, 69, 69, 0.1);
+            color: var(--danger);
+        }
+
+        .badge.primary {
+            background: var(--surface-soft);
+            color: var(--primary);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--surface-soft);
+        }
+
+        .progress-bar-bg {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--background);
+            width: 100%;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+        }
+
+        .auth-logo span {
+            color: var(--primary);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-danger {
+            background: rgba(214, 69, 69, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .alert-success {
+            background: rgba(34, 160, 107, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .alert-info {
+            background: var(--surface-soft);
+            color: var(--primary);
+            border: 1px solid var(--primary-light);
+        }
+
+        /* For public index */
+        .public-wrap {
+            width: 100%;
+            display: block;
+        }
+    </style>
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    {% if current_user.is_authenticated %}
+    <div class="sidebar">
+        <div class="logo">Career<span>Path</span> AI</div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Main</div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/assessment">Career Assessment</a>
+            {% if result %}
+            <a href="/result/{{ result.id }}">My Results</a>
+            {% endif %}
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">AI Career</div>
+            <a href="/ai-coach"><i class="ph ph-robot"></i> AI Career Coach</a>
+            <a href="/learning-plan"><i class="ph ph-calendar-check"></i> Learning Plan</a>
+            <a href="/courses"><i class="ph ph-books"></i> Courses & Certifications</a>
+            <a href="/projects"><i class="ph ph-code"></i> Projects</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Opportunities</div>
+            <a href="/internships"><i class="ph ph-briefcase"></i> Internships</a>
+            <a href="/jobs"><i class="ph ph-rocket-launch"></i> Jobs</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Growth</div>
+            <a href="/progress"><i class="ph ph-chart-line-up"></i> Progress</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Account</div>
+            <a href="/profile"><i class="ph ph-user"></i> Profile</a>
+            <a href="/logout"><i class="ph ph-sign-out"></i> Logout</a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div style="font-weight: 600; color: var(--text-primary);">{% block page_title %}Dashboard{% endblock %}
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span class="badge primary">{{ current_user.domain }}</span>
+                <span style="font-size: 14px; font-weight: 500;">Hello, {{ current_user.name.split(' ')[0] }}</span>
+                <div
+                    style="width: 32px; height: 32px; border-radius: 16px; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                    {{ current_user.name[0].upper() }}
+                </div>
+            </div>
+        </div>
+        <div class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <script>
+                {% for category, message in messages %}
+                Toastify({
+                    text: "{{ message }}",
+                    duration: 3000,
+                    close: true,
+                    gravity: "top",
+                    position: "right",
+                    style: {
+                        background: "{{ '#22A06B' if category == 'success' else '#D64545' if category == 'danger' else '#6C5CE7' }}",
+                        borderRadius: "8px",
+                        fontFamily: "Inter, sans-serif"
+                    }
+                }).showToast();
+                {% endfor %}
+            </script>
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    {% else %}
+    <div class="public-wrap">
+        {% block public_content %}{% endblock %}
+    </div>
+    {% endif %}
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block page_title %}Your Profile{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 600px;">
+    <h2 style="margin-top: 0;">Account Information</h2>
+    
+    <div style="margin-bottom: 20px;">
+        <label style="display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Full Name</label>
+        <div style="font-size: 16px; font-weight: 500;">{{ user.name }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label style="display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Email Address</label>
+        <div style="font-size: 16px; font-weight: 500;">{{ user.email }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label style="display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Preferred Domain</label>
+        <div style="font-size: 16px; font-weight: 500;">{{ user.domain }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label style="display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">College/University</label>
+        <div style="font-size: 16px; font-weight: 500;">{{ user.college or 'Not provided' }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label style="display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Graduation Year</label>
+        <div style="font-size: 16px; font-weight: 500;">{{ user.graduation_year or 'Not provided' }}</div>
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label style="display: block; font-size: 14px; color: var(--text-muted); margin-bottom: 4px;">Member Since</label>
+        <div style="font-size: 16px; font-weight: 500;">{{ user.created_at.strftime('%B %Y') }}</div>
+    </div>
+</div>
+{% endblock %}

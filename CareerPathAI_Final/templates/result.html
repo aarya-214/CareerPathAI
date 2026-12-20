@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block page_title %}Assessment Results{% endblock %}
+{% block content %}
+<div style="margin-bottom: 24px;">
+    <h2 style="margin-bottom: 8px;">Official ML Analysis</h2>
+    <p style="color: var(--text-muted);">Here is your objective career readiness measurement.</p>
+</div>
+
+<div class="grid-3" style="margin-bottom: 24px;">
+    <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border: 2px solid {% if result.readiness_score >= 80 %}var(--success){% elif result.readiness_score >= 60 %}var(--warning){% else %}var(--danger){% endif %};">
+        <h4 style="margin: 0; color: var(--text-muted); font-size: 14px; text-transform: uppercase;">Career Readiness</h4>
+        <div style="font-size: 48px; font-weight: 800; color: var(--text-color); margin: 8px 0;">{{ result.readiness_score }}%</div>
+    </div>
+    
+    <div class="card">
+        <h4 style="margin: 0 0 16px 0; color: var(--text-muted); font-size: 14px; text-transform: uppercase;">ML Prediction</h4>
+        <div style="font-weight: 700; font-size: 20px; color: {% if result.readiness_score >= 80 %}var(--success){% elif result.readiness_score >= 60 %}var(--warning){% else %}var(--danger){% endif %}; margin-bottom: 12px;">{{ result.ml_prediction }}</div>
+        
+        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">ML Confidence</div>
+        <div style="font-weight: 600; font-size: 16px; color: var(--success);">{{ result.ml_confidence }}%</div>
+    </div>
+    
+    <div class="card" style="background: linear-gradient(135deg, #1E1B4B, #4C1D95); color: white;">
+        <h4 style="margin: 0 0 16px 0; color: rgba(255,255,255,0.8); font-size: 14px; text-transform: uppercase;">🤖 AI Career Coach</h4>
+        <p style="font-size: 14px; line-height: 1.5; margin-bottom: 16px; color: rgba(255,255,255,0.9);">
+            Your ML results have been analyzed by Gemini. Ready to get personalized coaching?
+        </p>
+        <a href="/ai-coach" style="color: white; font-size: 14px; font-weight: 600; background: rgba(255,255,255,0.2); padding: 8px 16px; border-radius: 6px; text-decoration: none; display: inline-block;">Start Coaching →</a>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <h3 style="margin-top: 0; display: flex; align-items: center; gap: 8px;"><span style="color: var(--success);">✓</span> Your Strengths</h3>
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px;">
+            {% for strength in strengths %}
+            <div>
+                <h4 style="margin: 0 0 4px 0; font-size: 14px;">{{ strength.title }}</h4>
+                <p style="margin: 0; font-size: 13px; color: var(--text-muted);">{{ strength.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="card">
+        <h3 style="margin-top: 0; display: flex; align-items: center; gap: 8px;"><span style="color: var(--warning);">⚠</span> Skill Gaps</h3>
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 20px;">
+            {% for weak in improvements %}
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <h4 style="margin: 0; font-size: 14px;">{{ weak.title }}</h4>
+                    <span class="badge warning" style="font-size: 10px;">{{ weak.priority }} Priority</span>
+                </div>
+                <p style="margin: 0; font-size: 13px; color: var(--text-muted);">{{ weak.action }}</p>
+            </div>
+            {% else %}
+            <div>
+                <h4 style="margin: 0; font-size: 14px;">Excellent Profile!</h4>
+                <p style="margin: 0; font-size: 13px; color: var(--text-muted);">You don't have any major skill gaps right now. Focus on advanced topics and real-world experience.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="card" style="text-align: center; padding: 32px;">
+    <h3 style="margin-top: 0;">What to do next?</h3>
+    <p style="color: var(--text-muted); margin-bottom: 24px;">Gemini has prepared a customized learning plan based on this assessment.</p>
+    
+    <div style="display: flex; justify-content: center; gap: 16px;">
+        <a href="/learning-plan" class="btn">View 90-Day Roadmap</a>
+        <a href="/courses" class="btn btn-outline">Explore Courses</a>
+    </div>
+</div>
+{% endblock %}

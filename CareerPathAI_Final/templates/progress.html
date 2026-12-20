@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block page_title %}Your Progress{% endblock %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+{% block content %}
+<div style="margin-bottom: 24px;">
+    <h2 style="margin-bottom: 8px;">Assessment History</h2>
+    <p style="color: var(--text-muted);">Track your career readiness growth over time.</p>
+</div>
+
+{% if results|length == 0 %}
+<div class="card" style="text-align: center; padding: 48px;">
+    <p>No assessment history yet.</p>
+    <a href="/assessment" class="btn">Take First Assessment</a>
+</div>
+{% else %}
+<div class="grid-2">
+    <div class="card" style="grid-column: span 2;">
+        <canvas id="progressChart" height="100"></canvas>
+    </div>
+    
+    {% for r in results|reverse %}
+    <div class="card" style="border-top: 4px solid {% if r.readiness_score >= 80 %}var(--success){% elif r.readiness_score >= 60 %}var(--warning){% else %}var(--danger){% endif %};">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <div style="font-weight: 600; font-size: 14px; color: var(--text-muted);">{{ r.created_at.strftime('%b %d, %Y') }}</div>
+            <div class="badge primary">Score: {{ r.readiness_score }}%</div>
+        </div>
+        
+        <h4 style="margin: 0 0 8px 0; font-size: 16px;">{{ r.ml_prediction }}</h4>
+        <p style="margin: 0 0 16px 0; font-size: 14px; color: var(--text-secondary);">Confidence: {{ r.ml_confidence }}%</p>
+        
+        <a href="/result/{{ r.id }}" class="btn btn-outline" style="width: 100%; font-size: 12px; padding: 6px;">View Full Report</a>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    const labels = [
+        {% for r in results %}
+        "{{ r.created_at.strftime('%b %d') }}",
+        {% endfor %}
+    ];
+    
+    const data = {
+        labels: labels,
+        datasets: [{
+            label: 'Career Readiness Score',
+            data: [
+                {% for r in results %}
+                {{ r.readiness_score }},
+                {% endfor %}
+            ],
+            borderColor: '#4F46E5',
+            backgroundColor: 'rgba(79, 70, 229, 0.1)',
+            tension: 0.4,
+            fill: true
+        }]
+    };
+    
+    const config = {
+        type: 'line',
+        data: data,
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    min: 0,
+                    max: 100
+                }
+            }
+        }
+    };
+    
+    new Chart(document.getElementById('progressChart'), config);
+</script>
+{% endif %}
+{% endblock %}

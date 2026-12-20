@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block page_title %}Recommended Projects{% endblock %}
+{% block content %}
+<div style="margin-bottom: 24px;">
+    <h2 style="margin-bottom: 8px;">Project Portfolio Strategy</h2>
+    <p style="color: var(--text-muted);">Projects recommended to cover your skill gaps.</p>
+</div>
+
+{% if not result %}
+<div class="card" style="text-align: center; padding: 48px;">
+    <p>Take the assessment first to get project ideas.</p>
+    <a href="/assessment" class="btn">Take Assessment</a>
+</div>
+{% else %}
+    {% set ai = none %}
+    {% if result.ai_recommendations %}
+        {% set ai = result.ai_recommendations | fromjson %}
+    {% endif %}
+
+    {% if ai and ai.projects %}
+    <div class="grid-2">
+        {% for project in ai.projects %}
+        <div class="card" style="border-left: 4px solid var(--primary);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <h3 style="margin: 0; font-size: 18px;">{{ project.title }}</h3>
+                <span class="badge warning">{{ project.difficulty }}</span>
+            </div>
+            
+            <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.5; margin-bottom: 16px;">
+                <strong>Why this project?</strong><br>
+                {{ project.reason }}
+            </p>
+            
+            <div>
+                {% for skill in project.skills %}
+                <span style="display: inline-block; background: var(--surface-soft); color: var(--text-primary); padding: 4px 10px; border-radius: 6px; font-size: 12px; margin-right: 8px; margin-bottom: 8px;">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card"><p>No specific projects recommended yet. Use the AI Coach for ideas!</p></div>
+    {% endif %}
+{% endif %}
+{% endblock %}

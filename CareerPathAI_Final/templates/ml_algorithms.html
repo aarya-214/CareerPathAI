@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How CareerPath AI Works</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+/* Base Styles matching main theme */
+body { background: #05060f; color: #E8E9F3; font-family: 'Inter', sans-serif; margin: 0; }
+.workflow-container { max-width: 900px; margin: 40px auto; padding: 40px 20px; }
+.section-heading { text-align: center; margin-bottom: 50px; }
+.section-heading h2 { color: white; font-size: 36px; margin: 8px 0; font-weight: 800; }
+.section-heading span { color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 14px; }
+.section-heading p { color: var(--text-muted); font-size: 16px; margin: 0 auto; max-width: 600px; line-height: 1.6; }
+
+/* Flowchart Boxes */
+.flow-box { 
+    background: var(--surface); 
+    border: 1px solid rgba(108, 92, 231, 0.2); 
+    border-radius: 12px; 
+    padding: 24px; 
+    text-align: center; 
+    margin: 0 auto; 
+    width: 100%; 
+    max-width: 550px; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3); 
+    transition: transform 0.2s, box-shadow 0.2s; 
+    position: relative;
+}
+.flow-box:hover { 
+    transform: translateY(-3px); 
+    border-color: var(--primary); 
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.2); 
+}
+.flow-title { font-size: 18px; font-weight: 700; color: white; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.flow-desc { font-size: 14px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
+
+/* Arrows */
+.arrow-container { display: flex; justify-content: center; align-items: center; margin: 12px 0; }
+.arrow { width: 2px; height: 30px; background: var(--primary); position: relative; opacity: 0.6; }
+.arrow::after { content: ''; position: absolute; bottom: -4px; left: -4px; border-width: 5px 5px 0 5px; border-style: solid; border-color: var(--primary) transparent transparent transparent; }
+
+/* ML and AI Phases */
+.ml-stage { border-color: #3b82f6; background: rgba(59, 130, 246, 0.05); }
+.ml-stage:hover { border-color: #60a5fa; box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2); }
+.ai-stage { border-color: #8b5cf6; background: rgba(139, 92, 246, 0.05); }
+.ai-stage:hover { border-color: #a78bfa; box-shadow: 0 8px 25px rgba(139, 92, 246, 0.2); }
+
+.tag { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.tag-ml { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+.tag-ai { background: rgba(139, 92, 246, 0.15); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3); }
+
+/* Technology Explainer */
+.tech-explainer { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 40px; }
+.tech-card { background: var(--surface); padding: 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); box-shadow: var(--shadow); }
+.tech-card h3 { color: white; font-size: 18px; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.tech-card p { color: var(--text-muted); font-size: 14px; margin: 0; line-height: 1.6; }
+
+/* Visual Synergy Block */
+.synergy-block { background: var(--surface); border: 1px solid rgba(255,255,255,0.05); padding: 40px; border-radius: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; align-items: center; margin: 0 auto; box-shadow: var(--shadow); }
+.syn-item { padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 14px; text-align: center; }
+.syn-arrow { color: var(--primary); font-weight: bold; font-size: 18px; }
+
+/* Navbar Overrides */
+.navbar { padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; background: rgba(5, 6, 15, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05); position: sticky; top: 0; z-index: 100; }
+.navbar .logo { font-size: 24px; font-weight: 800; color: white; text-decoration: none; }
+.navbar .logo span { color: var(--primary); }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: white; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Career<span>Path</span> AI</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/assessment">Assessment</a>
+        <a href="/login" style="background: var(--primary); color: white; padding: 10px 24px; border-radius: 999px;">Sign In</a>
+    </div>
+</nav>
+
+<div class="workflow-container">
+    <div class="section-heading">
+        <span>HOW IT WORKS</span>
+        <h2>The Complete Workflow</h2>
+        <p>A professional system architecture combining predictive Machine Learning and Generative AI to map your career path.</p>
+    </div>
+
+    <!-- 1 -->
+    <div class="flow-box">
+        <div class="flow-title">1. Student</div>
+        <p class="flow-desc">Initiates the career guidance process.</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 2 -->
+    <div class="flow-box">
+        <div class="flow-title">2. Authentication</div>
+        <p class="flow-desc">Sign Up / Login / Forgot Password</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 3 -->
+    <div class="flow-box">
+        <div class="flow-title">3. Student Account</div>
+        <p class="flow-desc">Profile / Dashboard / Previous Analyses / New Analysis</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 4 -->
+    <div class="flow-box">
+        <div class="flow-title">4. Student Input</div>
+        <p class="flow-desc">Academic + Technical + Practical + Experience + Learning + Soft Skills + Career Goals</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 5 -->
+    <div class="flow-box">
+        <div class="flow-title">5. Optional Documents</div>
+        <p class="flow-desc">Resume / Marksheet / Certificates</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+
+    <!-- 6 -->
+    <div class="flow-box ml-stage">
+        <span class="tag tag-ml">Machine Learning Phase</span>
+        <div class="flow-title">6. Feature Builder</div>
+        <p class="flow-desc">Manual Inputs + Extracted Documents + Profile Information</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 7 -->
+    <div class="flow-box ml-stage">
+        <span class="tag tag-ml">Machine Learning Phase</span>
+        <div class="flow-title">7. ML Model</div>
+        <p class="flow-desc">Decision Tree / Naive Bayes / Improved Trained Classifier</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 8 -->
+    <div class="flow-box ml-stage">
+        <span class="tag tag-ml">Machine Learning Phase</span>
+        <div class="flow-title">8. Career Readiness Class</div>
+        <p class="flow-desc">Job Ready / Needs Experience / Needs Skill Building</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+
+    <!-- 9 -->
+    <div class="flow-box ml-stage">
+        <span class="tag tag-ml">Machine Learning Phase</span>
+        <div class="flow-title">9. Readiness Score</div>
+        <p class="flow-desc">Academic / Programming / DSA / Projects / Internship / Communication</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+
+    <!-- 10 -->
+    <div class="flow-box ml-stage">
+        <span class="tag tag-ml">Machine Learning Phase</span>
+        <div class="flow-title">10. Strength & Gap Analysis</div>
+        <p class="flow-desc">Strengths + Weaknesses / Skill Gaps</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 11 -->
+    <div class="flow-box ai-stage">
+        <span class="tag tag-ai">Generative AI Phase</span>
+        <div class="flow-title">11. Gemini API + Prompt Engineering</div>
+        <p class="flow-desc">Profile Analysis + Document Understanding + Information Extraction + Data Validation</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 12 -->
+    <div class="flow-box ai-stage">
+        <span class="tag tag-ai">Generative AI Phase</span>
+        <div class="flow-title">12. Personalized Career Strategy</div>
+        <p class="flow-desc">What to improve / What to learn / What to build / Opportunities / Roadmap</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 13 -->
+    <div class="flow-box ai-stage">
+        <span class="tag tag-ai">Generative AI Phase</span>
+        <div class="flow-title">13. Live APIs</div>
+        <p class="flow-desc">Live Job Search + Live Internship Search + Live Course Search</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 14 -->
+    <div class="flow-box ai-stage">
+        <span class="tag tag-ai">Generative AI Phase</span>
+        <div class="flow-title">14. Personalized Plan</div>
+        <p class="flow-desc">Courses / Internships / Jobs / Projects / Certifications / 30-Day Roadmap</p>
+    </div>
+    <div class="arrow-container"><div class="arrow"></div></div>
+    
+    <!-- 15 -->
+    <div class="flow-box">
+        <div class="flow-title">15. Final Analysis Dashboard</div>
+        <p class="flow-desc">Complete integration of ML scores and personalized AI guidance.</p>
+    </div>
+
+    <!-- TECH ROLE SECTION -->
+    <div class="section-heading" style="margin-top: 100px;">
+        <span>SYSTEM ARCHITECTURE</span>
+        <h2>Role of Each Technology</h2>
+    </div>
+    <div class="tech-explainer">
+        <div class="tech-card">
+            <h3><span style="color:#60a5fa">⚙️</span> Machine Learning</h3>
+            <p>Predicts career readiness/classification. Evaluates academic and technical profile to establish objective readiness metrics.</p>
+        </div>
+        <div class="tech-card">
+            <h3><span style="color:#a78bfa">✨</span> Gemini API</h3>
+            <p>A cloud-based Generative AI service used to understand profiles/documents and generate hyper-personalized career guidance.</p>
+        </div>
+        <div class="tech-card">
+            <h3><span style="color:#a78bfa">📝</span> Prompt Engineering</h3>
+            <p>Structures the context sent to Gemini and strictly controls the format and quality of the AI-generated recommendations.</p>
+        </div>
+        <div class="tech-card">
+            <h3><span style="color:#fbbf24">🛠️</span> Feature Builder</h3>
+            <p>Converts collected information (Manual Inputs, Extracted Documents, Profile) into standardized ML-ready features.</p>
+        </div>
+        <div class="tech-card" style="grid-column: 1 / -1; max-width: 500px; margin: 0 auto;">
+            <h3><span style="color:#34d399">🔄</span> External APIs</h3>
+            <p>Connect the CareerPath AI application with live external platforms for real-time jobs, internships, and courses.</p>
+        </div>
+    </div>
+
+    <!-- AI + ML VISUAL -->
+    <div class="section-heading" style="margin-top: 100px;">
+        <span>SYNERGY</span>
+        <h2>AI + ML Working Together</h2>
+    </div>
+    
+    <div class="synergy-block">
+        <div class="syn-item" style="background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">USER DATA</div>
+        <div class="syn-arrow">→</div>
+        
+        <div class="syn-item" style="background: rgba(59, 130, 246, 0.1); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">ML ANALYSIS</div>
+        <div class="syn-arrow">→</div>
+        
+        <div class="syn-item" style="background: rgba(59, 130, 246, 0.1); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">READINESS RESULT</div>
+        <div class="syn-arrow">→</div>
+
+        <div class="syn-item" style="background: rgba(59, 130, 246, 0.1); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">GAP ANALYSIS</div>
+        <div class="syn-arrow">→</div>
+        
+        <div class="syn-item" style="background: rgba(139, 92, 246, 0.1); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3);">GEMINI + PROMPT ENG.</div>
+        <div class="syn-arrow">→</div>
+        
+        <div class="syn-item" style="background: rgba(139, 92, 246, 0.1); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.3);">PERSONALIZED AI GUIDANCE</div>
+        <div class="syn-arrow">→</div>
+        
+        <div class="syn-item" style="background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1);">LIVE OPPORTUNITIES</div>
+        <div class="syn-arrow">→</div>
+        
+        <div class="syn-item" style="background: var(--primary); color: white; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);">FINAL CAREER PLAN</div>
+    </div>
+
+</div>
+</body>
+</html>

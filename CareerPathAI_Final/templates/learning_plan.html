@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block page_title %}90-Day Roadmap{% endblock %}
+{% block content %}
+<div style="margin-bottom: 24px;">
+    <h2 style="margin-bottom: 8px;">Your Personalized Learning Plan</h2>
+    <p style="color: var(--text-muted);">A 90-day strategy to become Career Ready in {{ user.domain }}.</p>
+</div>
+
+{% if not result %}
+<div class="card" style="text-align: center; padding: 48px;">
+    <p>Take the assessment first to generate your roadmap.</p>
+    <a href="/assessment" class="btn">Take Assessment</a>
+</div>
+{% else %}
+    {% set ai = none %}
+    {% if result.ai_recommendations %}
+        {% set ai = result.ai_recommendations | fromjson %}
+    {% endif %}
+
+    {% if ai %}
+    <div style="position: relative; margin-left: 20px;">
+        <!-- Vertical Line -->
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--border); border-radius: 2px;"></div>
+        
+        <!-- 30 Days -->
+        <div style="position: relative; padding-left: 40px; margin-bottom: 40px;">
+            <div style="position: absolute; left: -8px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--primary); border: 4px solid white;"></div>
+            <h3 style="margin: 0 0 16px 0; font-size: 20px; color: var(--primary);">First 30 Days: Foundation</h3>
+            
+            <div class="grid-2">
+                {% for item in ai.roadmap_30_days %}
+                <div class="card" style="margin-bottom: 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span class="badge warning">{{ item.priority }}</span>
+                        <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;">⏱️ {{ item.effort }}</span>
+                    </div>
+                    <h4 style="margin: 0 0 8px 0; font-size: 16px;">{{ item.task }}</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">{{ item.reason }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- 60 Days -->
+        <div style="position: relative; padding-left: 40px; margin-bottom: 40px;">
+            <div style="position: absolute; left: -8px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--success); border: 4px solid white;"></div>
+            <h3 style="margin: 0 0 16px 0; font-size: 20px; color: var(--success);">31–60 Days: Skill Building</h3>
+            
+            <div class="grid-2">
+                {% for item in ai.roadmap_60_days %}
+                <div class="card" style="margin-bottom: 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span class="badge success">{{ item.priority }}</span>
+                        <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;">⏱️ {{ item.effort }}</span>
+                    </div>
+                    <h4 style="margin: 0 0 8px 0; font-size: 16px;">{{ item.task }}</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">{{ item.reason }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- 90 Days -->
+        <div style="position: relative; padding-left: 40px;">
+            <div style="position: absolute; left: -8px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: #8B5CF6; border: 4px solid white;"></div>
+            <h3 style="margin: 0 0 16px 0; font-size: 20px; color: #8B5CF6;">61–90 Days: Career Prep</h3>
+            
+            <div class="grid-2">
+                {% for item in ai.roadmap_90_days %}
+                <div class="card" style="margin-bottom: 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span class="badge primary">{{ item.priority }}</span>
+                        <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;">⏱️ {{ item.effort }}</span>
+                    </div>
+                    <h4 style="margin: 0 0 8px 0; font-size: 16px;">{{ item.task }}</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">{{ item.reason }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+{% endif %}
+{% endblock %}

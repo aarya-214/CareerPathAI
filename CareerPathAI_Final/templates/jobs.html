@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block page_title %}Job Preparation{% endblock %}
+{% block content %}
+<style>
+    .page-header { margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .page-header h2 { margin: 0 0 8px 0; font-size: 28px; font-weight: 700; color: white; display: flex; align-items: center; gap: 12px; }
+    .page-header h2 span { color: var(--primary); }
+    .page-header p { color: var(--text-muted); font-size: 16px; margin: 0; }
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    .card-header h3 { margin: 0; font-size: 18px; color: white; font-weight: 600; }
+    .card-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(108, 92, 231, 0.1); color: var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    
+    .role-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+    .role-chip { background: rgba(108, 92, 231, 0.1); border: 1px solid rgba(108, 92, 231, 0.3); color: white; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+    .role-chip:hover { background: var(--primary); border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3); }
+
+    .platform-grid { display: flex; flex-direction: column; gap: 12px; }
+    .platform-card { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: var(--surface-soft); border-radius: 12px; text-decoration: none; color: white; border: 1px solid rgba(255, 255, 255, 0.03); transition: all 0.2s; }
+    .platform-card:hover { background: rgba(108, 92, 231, 0.1); border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+    .platform-info { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 15px; }
+    .platform-logo { width: 32px; height: 32px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .external-icon { color: var(--text-muted); font-size: 14px; transition: color 0.2s; }
+    .platform-card:hover .external-icon { color: var(--primary-light); }
+    .empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); background: var(--surface-soft); border-radius: 12px; border: 1px dashed var(--border); }
+</style>
+
+<div class="page-header">
+    <h2><span>🚀</span> Job Strategies</h2>
+    <p>Recommended roles and preparation strategies tailored for <strong>{{ user.domain }}</strong>.</p>
+</div>
+
+{% if not result %}
+<div class="card empty-state">
+    <div style="font-size: 40px; margin-bottom: 16px;">📊</div>
+    <h3 style="margin-top: 0; font-size: 18px; color: white;">Assessment Required</h3>
+    <p style="margin-bottom: 24px;">Take the assessment first to unlock personalized job recommendations.</p>
+    <a href="/assessment" class="btn">Take Assessment</a>
+</div>
+{% else %}
+    {% set ai = none %}
+    {% if result.ai_recommendations %}
+        {% set ai = result.ai_recommendations | fromjson %}
+    {% endif %}
+
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">⭐</div>
+                <h3>Recommended Roles</h3>
+            </div>
+            {% if ai and ai.job_strategy %}
+                <div class="role-grid">
+                {% for role in ai.job_strategy %}
+                    <div class="role-chip">
+                        <span>✨</span> {{ role }}
+                    </div>
+                {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-state" style="padding: 32px 16px;">No specific roles generated yet.</p>
+            {% endif %}
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">💼</div>
+                <h3>Top Job Platforms</h3>
+            </div>
+            <div class="platform-grid">
+                <a href="https://linkedin.com/jobs" target="_blank" class="platform-card">
+                    <div class="platform-info"><div class="platform-logo">in</div>LinkedIn</div>
+                    <div class="external-icon">↗</div>
+                </a>
+                <a href="https://indeed.com/" target="_blank" class="platform-card">
+                    <div class="platform-info"><div class="platform-logo">I</div>Indeed</div>
+                    <div class="external-icon">↗</div>
+                </a>
+                <a href="https://naukri.com/" target="_blank" class="platform-card">
+                    <div class="platform-info"><div class="platform-logo">N</div>Naukri</div>
+                    <div class="external-icon">↗</div>
+                </a>
+                <a href="https://instahyre.com/" target="_blank" class="platform-card">
+                    <div class="platform-info"><div class="platform-logo">H</div>Instahyre</div>
+                    <div class="external-icon">↗</div>
+                </a>
+                <a href="https://wellfound.com/" target="_blank" class="platform-card">
+                    <div class="platform-info"><div class="platform-logo">W</div>Wellfound</div>
+                    <div class="external-icon">↗</div>
+                </a>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
